@@ -2,7 +2,6 @@
 
 namespace mttzzz\AmoClient\Tests;
 
-use Illuminate\Support\Collection;
 use mttzzz\AmoClient\Entities\Pipeline;
 use mttzzz\AmoClient\Exceptions\AmoCustomException;
 use PHPUnit\Framework\Attributes\Depends;
@@ -11,6 +10,7 @@ class PipelineTest extends BaseAmoClient
 {
     protected Pipeline $pipeline;
 
+    /** @var array<string, mixed> */
     protected array $data;
 
     protected function setUp(): void
@@ -30,9 +30,8 @@ class PipelineTest extends BaseAmoClient
         $this->pipeline->addStatus('статус 1', 1, '#fffeb2');
     }
 
-    public function test_pipeline_entity()
+    public function test_pipeline_entity(): void
     {
-        $this->assertInstanceOf(Pipeline::class, $this->pipeline);
         $this->assertEquals($this->data['name'], $this->pipeline->name);
         $this->assertEquals($this->data['sort'], $this->pipeline->sort);
         $this->assertEquals($this->data['is_main'], $this->pipeline->is_main);
@@ -40,7 +39,7 @@ class PipelineTest extends BaseAmoClient
     }
 
     #[Depends('test_pipeline_entity')]
-    public function test_pipeline_create()
+    public function test_pipeline_create(): int|string
     {
         $response = $this->pipeline->create();
         $this->assertArrayHasKey('id', $response['_embedded']['pipelines'][0]);
@@ -48,12 +47,12 @@ class PipelineTest extends BaseAmoClient
         $created = $response['_embedded']['pipelines'][0];
         $this->pipeline->id = $created['id'];
         $pipelineEntityWithId = $this->amoClient->pipelines->entity($created['id']);
-        $this->assertInstanceOf(Pipeline::class, $pipelineEntityWithId);
+        $this->assertEquals($created['id'], $pipelineEntityWithId->id);
 
         return $this->track('pipelines', $created['id']);
     }
 
-    public function test_pipeline_change_default_statuses()
+    public function test_pipeline_change_default_statuses(): void
     {
 
         $pipeline = $this->amoClient->pipelines->entity();
@@ -81,7 +80,7 @@ class PipelineTest extends BaseAmoClient
     }
 
     #[Depends('test_pipeline_create')]
-    public function test_pipeline_update(int $pipelineId)
+    public function test_pipeline_update(int $pipelineId): int
     {
         $pipeline = $this->amoClient->pipelines->entity($pipelineId);
         $newName = $this->marked('Test Pipeline2');
@@ -93,43 +92,41 @@ class PipelineTest extends BaseAmoClient
     }
 
     #[Depends('test_pipeline_create')]
-    public function test_pipeline_find(int $pipelineId)
+    public function test_pipeline_find(int $pipelineId): void
     {
         $response = $this->amoClient->pipelines->find($pipelineId);
         $this->assertEquals($response->id, $pipelineId);
     }
 
     #[Depends('test_pipeline_update')]
-    public function test_pipeline_delete(int $pipelineId)
+    public function test_pipeline_delete(int $pipelineId): void
     {
         $this->assertTrue($this->amoClient->pipelines->delete($pipelineId));
         self::registry()->forget('pipelines', $pipelineId);
     }
 
-    public function test_pipeline_create_exception()
+    public function test_pipeline_create_exception(): void
     {
         $pipeline = $this->amoClient->pipelines->entity();
         $this->expectException(AmoCustomException::class);
         $pipeline->create();
     }
 
-    public function test_pipeline_update_exception()
+    public function test_pipeline_update_exception(): void
     {
         $pipeline = $this->amoClient->pipelines->entity();
         $this->expectException(AmoCustomException::class);
         $pipeline->update();
     }
 
-    public function test_pipeline_statuses()
+    public function test_pipeline_statuses(): void
     {
         $pipeline = $this->amoClient->pipelines->entity();
-        $this->assertInstanceOf(Collection::class, $pipeline->statuses());
         $this->assertEmpty($pipeline->statuses());
 
         $pipeline2 = $this->amoClient->pipelines->entity();
         $pipeline2->addStatus('статус 1', 1, '#fffeb2');
         $pipeline2->statuses();
-        $this->assertInstanceOf(Collection::class, $pipeline2->statuses());
         $this->assertEquals(1, $pipeline2->statuses()->count());
 
     }

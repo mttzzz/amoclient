@@ -12,9 +12,8 @@ use PHPUnit\Framework\Attributes\Depends;
 #[CoversMethod(AmoClientOctane::class, '__construct')]
 class AmoClientOctaneTest extends BaseAmoClient
 {
-    public function test_amo_client_octane()
+    public function test_amo_client_octane(): void
     {
-        $this->assertInstanceOf(AmoClientOctane::class, $this->amoClient);
         $this->assertEquals(16117840, $this->amoClient->accountId);
 
         $aId = $this->amoClient->accountId;
@@ -34,7 +33,7 @@ class AmoClientOctaneTest extends BaseAmoClient
     }
 
     #[Depends('test_amo_client_octane')]
-    public function test_account_not_found()
+    public function test_account_not_found(): void
     {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Account (999999999999) not found');
@@ -43,7 +42,7 @@ class AmoClientOctaneTest extends BaseAmoClient
     }
 
     #[Depends('test_account_not_found')]
-    public function test_widget_not_found()
+    public function test_widget_not_found(): void
     {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Widget (invalid-client-id) not found');

@@ -2,7 +2,6 @@
 
 namespace mttzzz\AmoClient\Tests;
 
-use Carbon\Carbon;
 use mttzzz\AmoClient\Entities\Customer;
 use mttzzz\AmoClient\Exceptions\AmoCustomException;
 use PHPUnit\Framework\Attributes\Depends;
@@ -11,6 +10,7 @@ class CustomerTest extends BaseAmoClient
 {
     protected Customer $customer;
 
+    /** @var array<string, mixed> */
     protected array $data;
 
     protected function setUp(): void
@@ -31,14 +31,13 @@ class CustomerTest extends BaseAmoClient
 
     }
 
-    public function test_customer_entity()
+    public function test_customer_entity(): void
     {
-        $this->assertInstanceOf(Customer::class, $this->customer);
         $this->assertEquals($this->data['name'], $this->customer->name);
     }
 
     #[Depends('test_customer_entity')]
-    public function test_customer_create()
+    public function test_customer_create(): int|string
     {
         $response = $this->customer->create();
 
@@ -55,7 +54,7 @@ class CustomerTest extends BaseAmoClient
     }
 
     #[Depends('test_customer_create')]
-    public function test_customer_update(int $customerId)
+    public function test_customer_update(int $customerId): int
     {
         $newName = $this->marked('Test Customer 2');
         $this->customer->id = $customerId;
@@ -81,7 +80,7 @@ class CustomerTest extends BaseAmoClient
             throw $e;
         }
 
-        $this->assertInstanceOf(Carbon::class, $customer->getCreatedAt());
+        $this->assertGreaterThan(0, $customer->getCreatedAt()->getTimestamp());
 
         $this->assertEquals($customerId, $customer->id);
         $this->assertEquals($newName, $customer->name);
@@ -90,7 +89,7 @@ class CustomerTest extends BaseAmoClient
     }
 
     #[Depends('test_customer_create')]
-    public function test_customer_custom_fields(int $customerId)
+    public function test_customer_custom_fields(int $customerId): int
     {
         try {
             $customFields = $this->amoClient->customers->customFields()->get();
@@ -106,7 +105,7 @@ class CustomerTest extends BaseAmoClient
     }
 
     #[Depends('test_customer_create')]
-    public function test_customer_with(int $customerId)
+    public function test_customer_with(int $customerId): int
     {
         try {
             $query = $this->amoClient->customers
@@ -133,14 +132,14 @@ class CustomerTest extends BaseAmoClient
     #[Depends('test_customer_with')]
     #[Depends('test_customer_custom_fields')]
     #[Depends('test_customer_update')]
-    public function test_customer_delete(int $customerId)
+    public function test_customer_delete(int $customerId): void
     {
         $response = $this->amoClient->ajax->postJson('/ajax/v1/customers/set/', ['request' => ['customers' => ['delete' => [$customerId]]]]);
         $this->assertCustomerDeleteAccepted($response);
         self::registry()->forget('customers', $customerId);
     }
 
-    public function test_customer_create_get_id()
+    public function test_customer_create_get_id(): void
     {
         $id = $this->customer->createGetId();
         $this->track('customers', $id);
@@ -151,7 +150,7 @@ class CustomerTest extends BaseAmoClient
         self::registry()->forget('customers', $id);
     }
 
-    public function test_customer_not_found()
+    public function test_customer_not_found(): void
     {
         try {
             $response = $this->amoClient->customers->find(112322222222222222);
@@ -160,18 +159,17 @@ class CustomerTest extends BaseAmoClient
             throw $e;
         }
 
-        $this->assertInstanceOf(Customer::class, $this->customer);
         $this->assertIsArray($response->toArray());
         $this->assertEmpty($response->toArray());
     }
 
-    public function test_customer_set_responsible_user()
+    public function test_customer_set_responsible_user(): void
     {
         $this->customer->setResponsibleUser($this->amoClient->accountId, 1693819);
         $this->assertEquals($this->customer->responsible_user_id, 1693819);
     }
 
-    public function test_customer_get_responsible_name()
+    public function test_customer_get_responsible_name(): void
     {
         $this->customer->setResponsibleUser($this->amoClient->accountId, 1693819);
         $this->assertEquals('Кирилл Егоров', $this->customer->getResponsibleName());

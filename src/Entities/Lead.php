@@ -34,6 +34,9 @@ class OctanePipeline
     public string $updated_at;
 }
 
+/**
+ * @property int|float|null $price_with_minor_units бюджет с копейками: поле amo без своего свойства, живёт в attributes
+ */
 class Lead extends AbstractEntity
 {
     use Traits\CrudEntityTrait, Traits\CustomFieldTrait, Traits\TagTrait;

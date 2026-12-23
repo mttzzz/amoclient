@@ -1,0 +1,9 @@
+# Контракт дорожки amoclient: читает herdr-lanes (docs/lane-images.md). Без файла дорожка взяла бы общий образ с Bun, где нет PHP.
+[install]
+cmd = "composer install --no-interaction --prefer-dist"
+marker = "vendor"
+
+# Тот же PHP, что у потребителей пакета в проде (octane, masterm).
+[image]
+ref = "registry:zot.pushka.biz/mttzzz/laravel-base-frankenphp:php8.4.29"
+dev_layer = "builtin:laravel"

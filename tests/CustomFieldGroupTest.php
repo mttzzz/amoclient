@@ -17,11 +17,10 @@ class CustomFieldGroupTest extends BaseAmoClient
         $this->customFieldGroup = new CustomFieldGroupModel($this->amoClient->http, 'leads');
     }
 
-    public function test_custom_field_group_entity()
+    public function test_custom_field_group_entity(): void
     {
         $customFieldGroupEntity = $this->customFieldGroup->entity(123);
 
-        $this->assertInstanceOf(CustomFieldGroup::class, $customFieldGroupEntity);
         $this->assertEquals(123, $customFieldGroupEntity->id);
     }
 }

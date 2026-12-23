@@ -13,7 +13,7 @@ class AjaxTest extends BaseAmoClient
 
     }
 
-    public function test_get()
+    public function test_get(): void
     {
         $account = new OctaneAccount;
         $account->domain = 'domain';
@@ -26,7 +26,7 @@ class AjaxTest extends BaseAmoClient
         $this->assertEquals(1, $response['id']);
     }
 
-    public function test_post_json()
+    public function test_post_json(): void
     {
         $account = new OctaneAccount;
         $account->domain = 'domain';
@@ -38,7 +38,7 @@ class AjaxTest extends BaseAmoClient
         $this->assertArrayHasKey('id', $response);
     }
 
-    public function test_post_form()
+    public function test_post_form(): void
     {
         $account = new OctaneAccount;
         $account->domain = 'domain';
@@ -50,7 +50,7 @@ class AjaxTest extends BaseAmoClient
         $this->assertArrayHasKey('id', $response);
     }
 
-    public function test_patch()
+    public function test_patch(): void
     {
         $account = new OctaneAccount;
         $account->domain = 'domain';
@@ -63,7 +63,7 @@ class AjaxTest extends BaseAmoClient
         $this->assertEquals(1, $response['id']);
     }
 
-    public function test_delete()
+    public function test_delete(): void
     {
         $account = new OctaneAccount;
         $account->domain = 'domain';

@@ -2,7 +2,6 @@
 
 namespace mttzzz\AmoClient\Tests;
 
-use Carbon\Carbon;
 use mttzzz\AmoClient\Entities\Contact;
 use PHPUnit\Framework\Attributes\Depends;
 
@@ -10,6 +9,7 @@ class ContactTest extends BaseAmoClient
 {
     protected Contact $contact;
 
+    /** @var array<string, mixed> */
     protected array $data;
 
     protected function setUp(): void
@@ -26,14 +26,13 @@ class ContactTest extends BaseAmoClient
         $this->amoClient->contacts->entityData($this->data);
     }
 
-    public function test_contact_entity()
+    public function test_contact_entity(): void
     {
-        $this->assertInstanceOf(Contact::class, $this->contact);
         $this->assertEquals($this->data['name'], $this->contact->name);
     }
 
     #[Depends('test_contact_entity')]
-    public function test_contact_create()
+    public function test_contact_create(): int|string
     {
         $response = $this->contact->create();
 
@@ -50,7 +49,7 @@ class ContactTest extends BaseAmoClient
     }
 
     #[Depends('test_contact_create')]
-    public function test_contact_update(int $contactId)
+    public function test_contact_update(int $contactId): int
     {
         $newName = $this->marked('Test Contact 2');
         $contactCustomFieldId = null;
@@ -92,8 +91,8 @@ class ContactTest extends BaseAmoClient
         $this->assertIsArray($response['_embedded']['contacts']);
         $this->assertEquals(1, count($response['_embedded']['contacts']));
         $contact = $this->amoClient->contacts->find($response['_embedded']['contacts'][0]['id']);
-
-        $this->assertInstanceOf(Carbon::class, $contact->getCreatedAt());
+        $this->assertNotNull($contact);
+        $this->assertGreaterThan(0, $contact->getCreatedAt()->getTimestamp());
 
         $this->assertEquals($contactId, $contact->id);
         $this->assertEquals($newName, $contact->name);
@@ -127,7 +126,7 @@ class ContactTest extends BaseAmoClient
         $this->assertIsArray($response2['_embedded']['contacts']);
         $this->assertEquals(1, count($response2['_embedded']['contacts']));
         $contact2 = $this->amoClient->contacts->find($response2['_embedded']['contacts'][0]['id']);
-
+        $this->assertNotNull($contact2);
         $phones2 = $contact2->phoneList();
 
         $this->assertContains('11111111111', $phones2);
@@ -145,7 +144,7 @@ class ContactTest extends BaseAmoClient
     }
 
     #[Depends('test_contact_create')]
-    public function test_contact_get_lead_ids(int $companyId)
+    public function test_contact_get_lead_ids(int $companyId): int
     {
         $this->contact->id = $companyId;
         $leadIds = $this->contact->getLeadIds();
@@ -155,7 +154,7 @@ class ContactTest extends BaseAmoClient
     }
 
     #[Depends('test_contact_create')]
-    public function test_contact_custom_fields(int $contactId)
+    public function test_contact_custom_fields(int $contactId): int
     {
         $customFields = $this->amoClient->contacts->customFields()->get();
         $this->assertIsArray($customFields);
@@ -165,7 +164,7 @@ class ContactTest extends BaseAmoClient
     }
 
     #[Depends('test_contact_create')]
-    public function test_contact_query(int $contactId)
+    public function test_contact_query(int $contactId): int
     {
         $query = $this->amoClient->contacts->query('Test Contact')
             ->withLeads()
@@ -191,13 +190,13 @@ class ContactTest extends BaseAmoClient
     #[Depends('test_contact_update')]
     #[Depends('test_contact_custom_fields')]
     #[Depends('test_contact_query')]
-    public function test_contact_delete(int $contactId)
+    public function test_contact_delete(int $contactId): void
     {
         $response = $this->amoClient->ajax->postForm('/ajax/contacts/multiple/delete/', ['ID' => [$contactId]]);
         $this->assertEquals('success', $response['status']);
     }
 
-    public function test_contact_create_get_id()
+    public function test_contact_create_get_id(): void
     {
         $id = $this->track('contacts', $this->contact->createGetId());
         $this->assertIsInt($id);
@@ -206,21 +205,21 @@ class ContactTest extends BaseAmoClient
         $this->assertEquals('success', $response['status']);
     }
 
-    public function test_contact_not_found()
+    public function test_contact_not_found(): void
     {
         $response = $this->amoClient->contacts->find(112322222222222222);
-        $this->assertInstanceOf(Contact::class, $this->contact);
+        $this->assertNotNull($response);
         $this->assertIsArray($response->toArray());
         $this->assertEmpty($response->toArray());
     }
 
-    public function test_contact_set_responsible_user()
+    public function test_contact_set_responsible_user(): void
     {
         $this->contact->setResponsibleUser($this->amoClient->accountId, 1693819);
         $this->assertEquals($this->contact->responsible_user_id, 1693819);
     }
 
-    public function test_contact_get_responsible_name()
+    public function test_contact_get_responsible_name(): void
     {
         $this->contact->setResponsibleUser($this->amoClient->accountId, 1693819);
         $this->assertEquals('Кирилл Егоров', $this->contact->getResponsibleName());

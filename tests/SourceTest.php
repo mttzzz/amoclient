@@ -4,7 +4,7 @@ namespace mttzzz\AmoClient\Tests;
 
 class SourceTest extends BaseAmoClient
 {
-    public function test_source()
+    public function test_source(): void
     {
         $sourceEntity = $this->amoClient->sources->entity();
         $sourceEntity->name = $this->marked('test');

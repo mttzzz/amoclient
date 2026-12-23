@@ -4,7 +4,7 @@ namespace mttzzz\AmoClient\Tests;
 
 class OrderingTest extends BaseAmoClient
 {
-    public function test_order_by_created_at_asc()
+    public function test_order_by_created_at_asc(): void
     {
         $leads = $this->amoClient->leads->orderByCreatedAtAsc()->limit(10)->get();
         $this->assertIsArray($leads);
@@ -14,7 +14,7 @@ class OrderingTest extends BaseAmoClient
         $this->assertEquals($sortedUpdatedAtsAsc, $updatedAts);
     }
 
-    public function test_order_by_created_at_desc()
+    public function test_order_by_created_at_desc(): void
     {
         $leads = $this->amoClient->leads->orderByCreatedAtDesc()->limit(10)->get();
         $this->assertIsArray($leads);
@@ -24,7 +24,7 @@ class OrderingTest extends BaseAmoClient
         $this->assertEquals($sortedUpdatedAtsDesc, $updatedAts);
     }
 
-    public function test_order_by_updated_at_asc()
+    public function test_order_by_updated_at_asc(): void
     {
         $leads = $this->amoClient->leads->orderByUpdatedAtAsc()->limit(10)->get();
         $this->assertIsArray($leads);
@@ -34,7 +34,7 @@ class OrderingTest extends BaseAmoClient
         $this->assertEquals($sortedUpdatedAtsAsc, $updatedAts);
     }
 
-    public function test_order_by_updated_at_desc()
+    public function test_order_by_updated_at_desc(): void
     {
         $leads = $this->amoClient->leads->orderByUpdatedAtDesc()->limit(10)->get();
         $this->assertIsArray($leads);
@@ -44,7 +44,7 @@ class OrderingTest extends BaseAmoClient
         $this->assertEquals($sortedUpdatedAtsDesc, $updatedAts);
     }
 
-    public function test_order_by_id_asc()
+    public function test_order_by_id_asc(): void
     {
         $leads = $this->amoClient->leads->orderByIdAsc()->limit(10)->get();
         $this->assertIsArray($leads);
@@ -54,7 +54,7 @@ class OrderingTest extends BaseAmoClient
         $this->assertEquals($sortedIdsAsc, $ids);
     }
 
-    public function test_order_by_id_desc()
+    public function test_order_by_id_desc(): void
     {
         $leads = $this->amoClient->leads->orderByIdDesc()->limit(10)->get();
         $this->assertIsArray($leads);

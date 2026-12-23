@@ -15,9 +15,13 @@
 /bin                export-ignore
 /.github            export-ignore
 /.tmp               export-ignore
+/lanes              export-ignore
+
+AGENTS.md           export-ignore
 
 phpunit.xml         export-ignore
 phpstan.neon        export-ignore
+phpstan.tests.neon  export-ignore
 .styleci.yml        export-ignore
 .infisical.json     export-ignore
 composer.lock       export-ignore

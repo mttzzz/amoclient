@@ -2,7 +2,6 @@
 
 namespace mttzzz\AmoClient\Tests;
 
-use Carbon\Carbon;
 use Exception;
 use mttzzz\AmoClient\Entities\Lead;
 use PHPUnit\Framework\Attributes\Depends;
@@ -11,6 +10,7 @@ class LeadTest extends BaseAmoClient
 {
     protected Lead $lead;
 
+    /** @var array<string, mixed> */
     protected array $data;
 
     protected function setUp(): void
@@ -26,13 +26,12 @@ class LeadTest extends BaseAmoClient
         $this->lead = $this->amoClient->leads->entityData($this->data);
     }
 
-    public function test_lead_entity()
+    public function test_lead_entity(): void
     {
-        $this->assertInstanceOf(Lead::class, $this->lead);
         $this->assertEquals($this->data['name'], $this->lead->name);
     }
 
-    public function test_lead_entity_stores_unknown_api_fields()
+    public function test_lead_entity_stores_unknown_api_fields(): void
     {
         $lead = $this->amoClient->leads->entityData([
             'name' => 'Test Lead',
@@ -44,7 +43,7 @@ class LeadTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_entity')]
-    public function test_lead_create()
+    public function test_lead_create(): int|string
     {
         $response = $this->lead->create();
 
@@ -61,7 +60,7 @@ class LeadTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_lead_update(int $leadId)
+    public function test_lead_update(int $leadId): int
     {
         $newName = $this->marked('Test Lead 2');
         $this->lead->id = $leadId;
@@ -78,7 +77,7 @@ class LeadTest extends BaseAmoClient
         $this->assertEquals(1, count($response['_embedded']['leads']));
         $lead = $this->amoClient->leads->find($response['_embedded']['leads'][0]['id']);
 
-        $this->assertInstanceOf(Carbon::class, $lead->getCreatedAt());
+        $this->assertGreaterThan(0, $lead->getCreatedAt()->getTimestamp());
 
         $this->assertEquals($leadId, $lead->id);
         $this->assertEquals($newName, $lead->name);
@@ -89,7 +88,7 @@ class LeadTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_lead_custom_fields(int $leadId)
+    public function test_lead_custom_fields(int $leadId): int
     {
         $customFields = $this->amoClient->leads->customFields()->get();
         $this->assertIsArray($customFields);
@@ -99,7 +98,7 @@ class LeadTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_lead_query(int $leadId)
+    public function test_lead_query(int $leadId): int
     {
         $query = $this->amoClient->leads->query('Test Lead')
             ->withContacts()
@@ -132,7 +131,7 @@ class LeadTest extends BaseAmoClient
     #[Depends('test_lead_update')]
     #[Depends('test_lead_custom_fields')]
     #[Depends('test_lead_query')]
-    public function test_lead_delete(int $leadId)
+    public function test_lead_delete(int $leadId): void
     {
         $response = $this->amoClient->ajax->postForm('/ajax/leads/multiple/delete/', ['ID' => [$leadId]]);
         $this->assertIsArray($response);
@@ -143,7 +142,7 @@ class LeadTest extends BaseAmoClient
         self::registry()->forget('leads', $leadId);
     }
 
-    public function test_lead_create_get_id()
+    public function test_lead_create_get_id(): void
     {
 
         $this->lead->setCF(449487, 879413, true);
@@ -159,21 +158,20 @@ class LeadTest extends BaseAmoClient
         self::registry()->forget('leads', $id);
     }
 
-    public function test_lead_not_found()
+    public function test_lead_not_found(): void
     {
         $response = $this->amoClient->leads->find(112322222222222222);
-        $this->assertInstanceOf(Lead::class, $this->lead);
         $this->assertIsArray($response->toArray());
         $this->assertEmpty($response->toArray());
     }
 
-    public function test_lead_set_responsible_user()
+    public function test_lead_set_responsible_user(): void
     {
         $this->lead->setResponsibleUser($this->amoClient->accountId, 1693819);
         $this->assertEquals($this->lead->responsible_user_id, 1693819);
     }
 
-    public function test_lead_get_responsible_name()
+    public function test_lead_get_responsible_name(): void
     {
         $this->lead->setResponsibleUser($this->amoClient->accountId, 1693819);
         $this->assertEquals('Кирилл Егоров', $this->lead->getResponsibleName());
@@ -185,7 +183,7 @@ class LeadTest extends BaseAmoClient
         $this->assertNull($this->lead->getResponsibleName());
     }
 
-    public function test_lead_set_entities()
+    public function test_lead_set_entities(): void
     {
         $contactId = $this->amoClient->contacts->entityData(['name' => $this->marked('test')])->createGetId();
         $this->track('contacts', $contactId);
@@ -227,7 +225,7 @@ class LeadTest extends BaseAmoClient
         self::registry()->forget('companies', $companyId);
     }
 
-    public function test_lead_get_contacts_ids_exception()
+    public function test_lead_get_contacts_ids_exception(): void
     {
 
         $this->lead->name = $this->marked('testLeadGetContactsIdsException');
@@ -247,7 +245,7 @@ class LeadTest extends BaseAmoClient
         }
     }
 
-    public function test_lead_get_main_contact_id_exception()
+    public function test_lead_get_main_contact_id_exception(): void
     {
         $this->lead->name = $this->marked('testLeadGetMainContactIdException');
         $id = $this->lead->createGetId();
@@ -265,7 +263,7 @@ class LeadTest extends BaseAmoClient
         }
     }
 
-    public function test_lead_get_main_contact_id_not_found()
+    public function test_lead_get_main_contact_id_not_found(): void
     {
         $this->lead->name = $this->marked('testLeadGetMainContactIdNotFound');
         $id = $this->lead->createGetId();
@@ -280,7 +278,7 @@ class LeadTest extends BaseAmoClient
 
     }
 
-    public function test_lead_get_catalog_element_ids()
+    public function test_lead_get_catalog_element_ids(): void
     {
         $catalogId = 4265;
         $catalogElements = $this->amoClient->catalogs->find($catalogId)->elements->get();
@@ -303,7 +301,7 @@ class LeadTest extends BaseAmoClient
 
     }
 
-    public function test_lead_get_catalog_quantity()
+    public function test_lead_get_catalog_quantity(): void
     {
         $catalogId = 4265;
         $catalogElements = $this->amoClient->catalogs->find($catalogId)->elements->get();
@@ -322,7 +320,7 @@ class LeadTest extends BaseAmoClient
 
     }
 
-    public function test_lead_get_catalog_element_quantity()
+    public function test_lead_get_catalog_element_quantity(): void
     {
         $catalogId = 4265;
         $catalogElements = $this->amoClient->catalogs->find($catalogId)->elements->get();
@@ -344,7 +342,7 @@ class LeadTest extends BaseAmoClient
 
     }
 
-    public function test_lead_get_catalog_element_float_quantity()
+    public function test_lead_get_catalog_element_float_quantity(): void
     {
         $catalogId = 4265;
         $catalogElements = $this->amoClient->catalogs->find($catalogId)->elements->get();

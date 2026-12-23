@@ -4,7 +4,7 @@ namespace mttzzz\AmoClient\Tests;
 
 class TagTraitTest extends BaseAmoClient
 {
-    public function test_tag_single()
+    public function test_tag_single(): void
     {
         $tag = 'test1';
         $lead = $this->amoClient->leads->entity();
@@ -21,7 +21,7 @@ class TagTraitTest extends BaseAmoClient
         self::registry()->forget('leads', $leadId);
     }
 
-    public function test_tag_array()
+    public function test_tag_array(): void
     {
         $tags = ['test1', 'test2'];
         $lead = $this->amoClient->leads->entity();
@@ -40,7 +40,7 @@ class TagTraitTest extends BaseAmoClient
         self::registry()->forget('leads', $leadId);
     }
 
-    public function test_tag_null()
+    public function test_tag_null(): void
     {
         $lead = $this->amoClient->leads->entity();
         $lead->name = $this->marked('testTagNull');

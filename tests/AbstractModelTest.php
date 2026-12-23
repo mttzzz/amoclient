@@ -4,13 +4,13 @@ namespace mttzzz\AmoClient\Tests;
 
 class AbstractModelTest extends BaseAmoClient
 {
-    public function test_limit()
+    public function test_limit(): void
     {
         $leads = $this->amoClient->leads->limit(10)->get();
         $this->assertEquals(10, count($leads));
     }
 
-    public function test_all_items()
+    public function test_all_items(): void
     {
         $name = $this->marked(uniqid('name_', true));
         $leadId = $this->track('leads', $this->amoClient->leads->entityData(['name' => $name])->createGetId());
@@ -22,7 +22,7 @@ class AbstractModelTest extends BaseAmoClient
 
     }
 
-    public function test_each()
+    public function test_each(): void
     {
         $name = $this->marked(uniqid('name_', true));
         $leadId = $this->track('leads', $this->amoClient->leads->entityData(['name' => $name])->createGetId());

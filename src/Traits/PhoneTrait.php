@@ -93,18 +93,19 @@ trait PhoneTrait
     }
 
     /**
-     * Delete a phone number.
+     * Удаляет номер из поля «Телефон». Сравниваются цифры: «+375 29 000-00-01» и 375290000001 — один номер. Номер принимается и
+     * строкой: у `int` пропадал ноль впереди («029…» не удалялся), а «+375 …» роняло вызов.
      */
-    public function phoneDelete(int $phone): self
+    public function phoneDelete(int|string $phone): self
     {
+        $digits = self::phoneDigits((string) $phone);
         $key = key($this->phoneGet());
         if (is_int($key)) {
             $values = $this->custom_fields_values[$key]['values'] ?? null;
             if (is_array($values)) {
                 foreach ($values as $index => $value) {
                     $phoneValue = is_array($value) ? ($value['value'] ?? null) : null;
-                    $phoneContact = preg_replace('/[^0-9.]+/', '', is_scalar($phoneValue) ? (string) $phoneValue : '');
-                    if ((string) $phone === $phoneContact) {
+                    if ($digits !== '' && $digits === self::phoneDigits(is_scalar($phoneValue) ? (string) $phoneValue : '')) {
                         unset($values[$index]);
                     }
                 }
@@ -113,5 +114,10 @@ trait PhoneTrait
         }
 
         return $this;
+    }
+
+    private static function phoneDigits(string $phone): string
+    {
+        return (string) preg_replace('/[^0-9.]+/', '', $phone);
     }
 }

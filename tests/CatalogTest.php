@@ -4,13 +4,13 @@ namespace mttzzz\AmoClient\Tests;
 
 use mttzzz\AmoClient\Entities\Catalog;
 use mttzzz\AmoClient\Exceptions\AmoCustomException;
-use mttzzz\AmoClient\Models\CustomField;
 use PHPUnit\Framework\Attributes\Depends;
 
 class CatalogTest extends BaseAmoClient
 {
     protected Catalog $catalog;
 
+    /** @var array<string, mixed> */
     protected array $data;
 
     protected function setUp(): void
@@ -32,9 +32,8 @@ class CatalogTest extends BaseAmoClient
         $this->catalog->can_add_elements = $this->data['can_add_elements'];
     }
 
-    public function test_catalog_entity()
+    public function test_catalog_entity(): void
     {
-        $this->assertInstanceOf(Catalog::class, $this->catalog);
         $this->assertEquals($this->data['name'], $this->catalog->name);
         $this->assertEquals($this->data['type'], $this->catalog->type);
         $this->assertEquals($this->data['sort'], $this->catalog->sort);
@@ -42,7 +41,7 @@ class CatalogTest extends BaseAmoClient
     }
 
     #[Depends('test_catalog_entity')]
-    public function test_catalog_create()
+    public function test_catalog_create(): int|string
     {
         $response = $this->catalog->create();
 
@@ -56,16 +55,13 @@ class CatalogTest extends BaseAmoClient
         $created = $response['_embedded']['catalogs'][0];
         $this->catalog->id = $created['id'];
         $catalogEntityWithId = $this->amoClient->catalogs->entity($created['id']);
-        $this->assertInstanceOf(Catalog::class, $catalogEntityWithId);
-
-        $catalogCustomFields = $catalogEntityWithId->customFields();
-        $this->assertInstanceOf(CustomField::class, $catalogCustomFields);
+        $this->assertEquals($created['id'], $catalogEntityWithId->id);
 
         return $this->track('catalogs', $created['id']);
     }
 
     #[Depends('test_catalog_create')]
-    public function test_catalog_update(int $catalogId)
+    public function test_catalog_update(int $catalogId): int
     {
         $newName = $this->marked('Test Catalog2');
         $this->catalog->id = $catalogId;
@@ -87,7 +83,7 @@ class CatalogTest extends BaseAmoClient
     }
 
     #[Depends('test_catalog_update')]
-    public function test_catalog_element(int $catalogId)
+    public function test_catalog_element(int $catalogId): int
     {
 
         $catalog = $this->amoClient->catalogs->entity($catalogId);
@@ -126,14 +122,14 @@ class CatalogTest extends BaseAmoClient
 
     #[Depends('test_catalog_update')]
     #[Depends('test_catalog_element')]
-    public function test_catalog_delete(int $catalogId)
+    public function test_catalog_delete(int $catalogId): void
     {
         $response = $this->amoClient->ajax->postForm('/ajax/v1/catalogs/set/', ['request' => ['catalogs' => ['delete' => $catalogId]]]);
         $this->assertIsArray($response);
         $this->assertEquals(0, count($response['response']['catalogs']['delete']['errors']));
     }
 
-    public function test_catalog_create_get_id()
+    public function test_catalog_create_get_id(): void
     {
         $id = $this->track('catalogs', $this->catalog->createGetId());
         $this->assertIsInt($id);
@@ -143,22 +139,21 @@ class CatalogTest extends BaseAmoClient
         $this->assertEquals(0, count($response['response']['catalogs']['delete']['errors']));
     }
 
-    public function test_catalog_not_found()
+    public function test_catalog_not_found(): void
     {
         $response = $this->amoClient->catalogs->find(112322222222222222);
-        $this->assertInstanceOf(Catalog::class, $this->catalog);
         $this->assertIsArray($response->toArray());
         $this->assertEmpty($response->toArray());
     }
 
-    public function test_catalog_create_exception()
+    public function test_catalog_create_exception(): void
     {
         $catalog = $this->amoClient->catalogs->entity();
         $this->expectException(AmoCustomException::class);
         $catalog->create();
     }
 
-    public function test_catalog_update_exception()
+    public function test_catalog_update_exception(): void
     {
         $catalog = $this->amoClient->catalogs->entity();
         $this->expectException(AmoCustomException::class);
