@@ -7,7 +7,7 @@ use mttzzz\AmoClient\Models\Link;
 
 class LinkTest extends BaseAmoClient
 {
-    public function test_link()
+    public function test_link(): void
     {
 
         $leadId = $this->amoClient->leads->entityData(['name' => $this->marked('test')])->createGetId();
@@ -28,7 +28,9 @@ class LinkTest extends BaseAmoClient
         $this->assertEquals($found['_embedded']['companies'][0]['id'], $companyId);
 
         $this->amoClient->contacts->entity($contactId)->links->customers($customerId)->link();
-        $found2 = $this->amoClient->contacts->withCustomers()->find($contactId)->toArray();
+        $contact = $this->amoClient->contacts->withCustomers()->find($contactId);
+        $this->assertNotNull($contact);
+        $found2 = $contact->toArray();
         $this->assertEquals($found2['_embedded']['customers'][0]['id'], $customerId);
 
         $this->amoClient->contacts->entity($contactId)->links->customers($customerId)->unlink();
@@ -53,7 +55,7 @@ class LinkTest extends BaseAmoClient
 
     }
 
-    public function test_link_customer_exception()
+    public function test_link_customer_exception(): void
     {
 
         $this->expectExceptionMessage('Customer can be linked only to contact or company');
@@ -61,7 +63,7 @@ class LinkTest extends BaseAmoClient
 
     }
 
-    public function test_link_array_of_entities()
+    public function test_link_array_of_entities(): void
     {
 
         $leadId = $this->amoClient->leads->entityData(['name' => $this->marked('test')])->createGetId();
@@ -107,7 +109,7 @@ class LinkTest extends BaseAmoClient
 
     }
 
-    public function test_link_array_of_entities_exception_link()
+    public function test_link_array_of_entities_exception_link(): void
     {
         $contactId = $this->amoClient->contacts->entityData(['name' => $this->marked('test')])->createGetId();
         $this->track('contacts', $contactId);
@@ -126,7 +128,7 @@ class LinkTest extends BaseAmoClient
 
     }
 
-    public function test_link_array_of_entities_exception_unlink()
+    public function test_link_array_of_entities_exception_unlink(): void
     {
         $contactId = $this->amoClient->contacts->entityData(['name' => $this->marked('test')])->createGetId();
         $this->track('contacts', $contactId);
@@ -145,7 +147,7 @@ class LinkTest extends BaseAmoClient
 
     }
 
-    public function test_link_exception()
+    public function test_link_exception(): void
     {
         $leadId = $this->amoClient->leads->entityData(['name' => $this->marked('test')])->createGetId();
         $this->track('leads', $leadId);
@@ -161,7 +163,7 @@ class LinkTest extends BaseAmoClient
 
     }
 
-    public function test_un_link_exception()
+    public function test_un_link_exception(): void
     {
         $leadId = $this->amoClient->leads->entityData(['name' => $this->marked('test')])->createGetId();
         $this->track('leads', $leadId);

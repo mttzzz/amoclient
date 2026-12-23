@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 class AmoCustomExceptionTest extends TestCase
 {
-    public function test_amo_custom_exception_with_connection_exception()
+    public function test_amo_custom_exception_with_connection_exception(): void
     {
         $connectionException = new ConnectionException('Connection error', 500);
 
@@ -21,9 +21,9 @@ class AmoCustomExceptionTest extends TestCase
         $this->assertEquals(500, $amoCustomException->getCode());
     }
 
-    public function test_amo_custom_exception_with_request_exception()
+    public function test_amo_custom_exception_with_request_exception(): void
     {
-        $response = new Response(new GuzzleResponse(500, [], json_encode(['error' => 'Internal Server Error'])));
+        $response = new Response(new GuzzleResponse(500, [], json_encode(['error' => 'Internal Server Error'], JSON_THROW_ON_ERROR)));
         $requestException = new RequestException($response);
 
         $amoCustomException = new AmoCustomException($requestException);
@@ -33,7 +33,7 @@ class AmoCustomExceptionTest extends TestCase
         $this->assertEquals(500, $amoCustomException->getCode());
     }
 
-    public function test_amo_custom_exception_with_payment_required()
+    public function test_amo_custom_exception_with_payment_required(): void
     {
         $response = new Response(new GuzzleResponse(402, [], ''));
         $requestException = new RequestException($response);
@@ -44,7 +44,7 @@ class AmoCustomExceptionTest extends TestCase
         $this->assertEquals(402, $amoCustomException->getCode());
     }
 
-    public function test_invalid_json_response()
+    public function test_invalid_json_response(): void
     {
         // Создаем GuzzleResponse с некорректным JSON
         $guzzleResponse = new GuzzleResponse(500, [], 'Invalid JSON');
@@ -63,7 +63,7 @@ class AmoCustomExceptionTest extends TestCase
         $this->assertEquals(500, $amoCustomException->getCode());
     }
 
-    public function test_amo_custom_exception_with_invalid_json()
+    public function test_amo_custom_exception_with_invalid_json(): void
     {
         // Создаем GuzzleResponse с некорректным JSON
         $guzzleResponse = new GuzzleResponse(500, [], 'Invalid JSON');
@@ -82,10 +82,10 @@ class AmoCustomExceptionTest extends TestCase
         $this->assertEquals(500, $amoCustomException->getCode());
     }
 
-    public function test_amo_custom_exception_with_valid_json()
+    public function test_amo_custom_exception_with_valid_json(): void
     {
         // Создаем GuzzleResponse с корректным JSON
-        $guzzleResponse = new GuzzleResponse(500, [], json_encode(['error' => 'Some error']));
+        $guzzleResponse = new GuzzleResponse(500, [], json_encode(['error' => 'Some error'], JSON_THROW_ON_ERROR));
 
         // Создаем Response на основе GuzzleResponse
         $response = new Response($guzzleResponse);
@@ -109,7 +109,7 @@ class AmoCustomExceptionTest extends TestCase
      * хрупкому str_contains на message (masterm MASTERM-PUSHKA-BIZ-2E).
      */
 
-    public function test_connection_exception_is_preserved_as_previous()
+    public function test_connection_exception_is_preserved_as_previous(): void
     {
         $connectionException = new ConnectionException('cURL error 28: Connection timed out');
 
@@ -118,9 +118,9 @@ class AmoCustomExceptionTest extends TestCase
         $this->assertSame($connectionException, $amoCustomException->getPrevious());
     }
 
-    public function test_request_exception_is_preserved_as_previous()
+    public function test_request_exception_is_preserved_as_previous(): void
     {
-        $response = new Response(new GuzzleResponse(500, [], json_encode(['error' => 'Internal Server Error'])));
+        $response = new Response(new GuzzleResponse(500, [], json_encode(['error' => 'Internal Server Error'], JSON_THROW_ON_ERROR)));
         $requestException = new RequestException($response);
 
         $amoCustomException = new AmoCustomException($requestException);
@@ -128,7 +128,7 @@ class AmoCustomExceptionTest extends TestCase
         $this->assertSame($requestException, $amoCustomException->getPrevious());
     }
 
-    public function test_payment_required_exception_is_preserved_as_previous()
+    public function test_payment_required_exception_is_preserved_as_previous(): void
     {
         $response = new Response(new GuzzleResponse(402, [], ''));
         $requestException = new RequestException($response);
@@ -138,7 +138,7 @@ class AmoCustomExceptionTest extends TestCase
         $this->assertSame($requestException, $amoCustomException->getPrevious());
     }
 
-    public function test_amo_custom_exception_with_unserializable_json()
+    public function test_amo_custom_exception_with_unserializable_json(): void
     {
         // Создаем объект с циклической ссылкой
         $a = new \stdClass;
@@ -147,7 +147,7 @@ class AmoCustomExceptionTest extends TestCase
         $b->a = $a;
 
         // Создаем GuzzleResponse с этим объектом
-        $guzzleResponse = new GuzzleResponse(500, [], json_encode($a));
+        $guzzleResponse = new GuzzleResponse(500, [], json_encode($a, JSON_THROW_ON_ERROR));
 
         // Создаем Response на основе GuzzleResponse
         $response = new Response($guzzleResponse);

@@ -5,9 +5,11 @@ namespace mttzzz\AmoClient\Tests;
 use mttzzz\AmoClient\Models\Unsorted;
 use PHPUnit\Framework\Attributes\Depends;
 
+/** @phpstan-type Created array<mixed> */
 class UnsortedTest extends BaseAmoClient
 {
-    public function test_create_sip_entity()
+    /** @return Created */
+    public function test_create_sip_entity(): array
     {
         /* unsorted не в списке трекаемых типов track() и не входит в него намеренно: сам по себе
          * неудаляем публично (decline()/accept() — единственные переходы), см. §7.6 research doc.
@@ -15,38 +17,41 @@ class UnsortedTest extends BaseAmoClient
         $sipEntity = $this->amoClient->unsorted->sip();
         $sipEntity->source_name = 'sipEntity';
         $sipEntity->source_uid = 'sipEntity';
-        $sipEntity->addMetadata(rand(), rand(0, 100), 'asterisk', 'https://ya.ru', '2222222222', 0, '444444444', false);
+        $sipEntity->addMetadata((string) rand(), rand(0, 100), 'asterisk', 'https://ya.ru', '2222222222', 0, '444444444', false);
         $created = $sipEntity->create();
         $this->assertArrayHasKey('uid', $created['_embedded']['unsorted'][0]);
 
         return $created;
     }
 
+    /** @param  Created  $created */
     #[Depends('test_create_sip_entity')]
-    public function test_filter_uid($created)
+    public function test_filter_uid(array $created): void
     {
         $this->amoClient->unsorted = new Unsorted($this->amoClient->http);
         $filterUid = $this->amoClient->unsorted->filterUid($created['_embedded']['unsorted'][0]['uid'])->get();
         $this->assertEquals($created['_embedded']['unsorted'][0]['uid'], $filterUid[0]['uid']);
     }
 
+    /** @param  Created  $created */
     #[Depends('test_create_sip_entity')]
-    public function test_filter_uid_array($created)
+    public function test_filter_uid_array(array $created): void
     {
         $this->amoClient->unsorted = new Unsorted($this->amoClient->http);
         $filterUidArray = $this->amoClient->unsorted->filterUid(['111', '222'])->get();
         $this->assertEmpty($filterUidArray);
     }
 
+    /** @param  Created  $created */
     #[Depends('test_create_sip_entity')]
-    public function test_filter_category_sip($created)
+    public function test_filter_category_sip(array $created): void
     {
         $this->amoClient->unsorted = new Unsorted($this->amoClient->http);
         $filterCategorySip = $this->amoClient->unsorted->filterCategorySip()->get();
         $this->assertEquals($created['_embedded']['unsorted'][0]['uid'], $filterCategorySip[0]['uid']);
     }
 
-    public function test_filter_category_mail()
+    public function test_filter_category_mail(): void
     {
         $this->amoClient->unsorted = new Unsorted($this->amoClient->http);
         $filterCategoryMail = $this->amoClient->unsorted->filterCategoryMail()->get();
@@ -56,7 +61,7 @@ class UnsortedTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_category_chats()
+    public function test_filter_category_chats(): void
     {
         $this->amoClient->unsorted = new Unsorted($this->amoClient->http);
         $filterCategoryChats = $this->amoClient->unsorted->filterCategoryChats()->get();
@@ -66,14 +71,16 @@ class UnsortedTest extends BaseAmoClient
         }
     }
 
+    /** @param  Created  $created */
     #[Depends('test_create_sip_entity')]
-    public function test_filter_pipeline_id($created)
+    public function test_filter_pipeline_id(array $created): void
     {
         $this->amoClient->unsorted = new Unsorted($this->amoClient->http);
         $filterPipelineId = $this->amoClient->unsorted->filterPipelineId(742990)->get();
         $this->assertEquals($created['_embedded']['unsorted'][0]['uid'], $filterPipelineId[0]['uid']);
     }
 
+    /** @param  Created  $created */
     #[Depends('test_create_sip_entity')]
     #[Depends('test_filter_uid')]
     #[Depends('test_filter_uid_array')]
@@ -81,7 +88,7 @@ class UnsortedTest extends BaseAmoClient
     #[Depends('test_filter_category_mail')]
     #[Depends('test_filter_category_chats')]
     #[Depends('test_filter_pipeline_id')]
-    public function test_decline($created)
+    public function test_decline(array $created): void
     {
         /* decline() порождает лид, но он сразу лежит в корзине (is_deleted=true) — живой цикл
          * во второй волне ресёрча (§7.5, опровергает более раннюю спайк-гипотезу) показал, что
@@ -93,7 +100,7 @@ class UnsortedTest extends BaseAmoClient
     }
 
     #[Depends('test_decline')]
-    public function test_create_and_accept_sip_entity()
+    public function test_create_and_accept_sip_entity(): void
     {
         /* unsorted сам не в списке маркируемых типов (см. комментарий в test_create_sip_entity),
          * но accept() ниже превращает эти sip-сущности в настоящие трекаемые leads, а accept()
@@ -103,14 +110,14 @@ class UnsortedTest extends BaseAmoClient
         $sipEntity1 = $this->amoClient->unsorted->sip();
         $sipEntity1->source_name = $this->marked('sipEntity1');
         $sipEntity1->source_uid = 'sipEntity1';
-        $sipEntity1->addMetadata(rand(), rand(0, 100), 'ssssss', 'https://ya.com', '11111111111', 0, '6666666', false);
+        $sipEntity1->addMetadata((string) rand(), rand(0, 100), 'ssssss', 'https://ya.com', '11111111111', 0, '6666666', false);
 
         $created1 = $sipEntity1->create();
 
         $sipEntity2 = $this->amoClient->unsorted->sip();
         $sipEntity2->source_name = $this->marked('sipEntity2');
         $sipEntity2->source_uid = 'sipEntity2';
-        $sipEntity2->addMetadata(rand(), rand(0, 100), 'ssssss', 'https://ya.com', '22222222222', 0, '7777777', false);
+        $sipEntity2->addMetadata((string) rand(), rand(0, 100), 'ssssss', 'https://ya.com', '22222222222', 0, '7777777', false);
 
         $created2 = $sipEntity2->create();
 
@@ -144,8 +151,9 @@ class UnsortedTest extends BaseAmoClient
         self::registry()->forget('leads', $accepted2['_embedded']['leads'][0]['id']);
     }
 
+    /** @return Created */
     #[Depends('test_create_and_accept_sip_entity')]
-    public function test_create_form_entity()
+    public function test_create_form_entity(): array
     {
         $formEntity = $this->amoClient->unsorted->form();
         $formEntity->source_name = 'testCreateFormEntity';
@@ -157,8 +165,12 @@ class UnsortedTest extends BaseAmoClient
         return $created;
     }
 
+    /**
+     * @param  Created  $created
+     * @return Created
+     */
     #[Depends('test_create_form_entity')]
-    public function test_category_forms($created)
+    public function test_category_forms(array $created): array
     {
         $this->amoClient->unsorted = new Unsorted($this->amoClient->http);
         $filterCategoryForms = $this->amoClient->unsorted->filterCategoryForms()->get();
@@ -168,9 +180,10 @@ class UnsortedTest extends BaseAmoClient
         return $created;
     }
 
+    /** @param  Created  $created */
     #[Depends('test_category_forms')]
     #[Depends('test_create_form_entity')]
-    public function test_decline_form($created)
+    public function test_decline_form(array $created): void
     {
         /* см. комментарий в test_decline — та же эмпирика, тот же вывод: трекать нечего. */
         $this->amoClient->unsorted = new Unsorted($this->amoClient->http);

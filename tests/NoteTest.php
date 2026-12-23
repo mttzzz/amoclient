@@ -12,6 +12,7 @@ class NoteTest extends BaseAmoClient
 
     protected Lead $lead;
 
+    /** @var array<string, mixed> */
     protected array $data;
 
     protected function setUp(): void
@@ -26,7 +27,7 @@ class NoteTest extends BaseAmoClient
         $this->note = $this->lead->notes->entity();
     }
 
-    public function test_lead_create()
+    public function test_lead_create(): int|string
     {
         $response = $this->lead->create();
 
@@ -44,7 +45,7 @@ class NoteTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_note_common_create(int $leadId)
+    public function test_note_common_create(int $leadId): int|string
     {
         $lead = $this->amoClient->leads->entity($leadId);
         $response = $lead->notes->entity()->common($this->marked('test text'));
@@ -71,7 +72,7 @@ class NoteTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_note_call_in_create(int $leadId)
+    public function test_note_call_in_create(int $leadId): int|string
     {
         $lead = $this->amoClient->leads->entity($leadId);
         /* у callIn()/callOut() нет отдельного params.text — маркер кладём в params.link,
@@ -87,7 +88,7 @@ class NoteTest extends BaseAmoClient
 
         $created = $response['_embedded']['notes'][0];
 
-        $filtered = $lead->notes->filterCallIn($created['id'])->get();
+        $filtered = $lead->notes->filterCallIn()->get();
         $this->assertIsArray($filtered);
         $this->assertArrayHasKey('id', $filtered[0]);
         $this->assertEquals($created['id'], $filtered[0]['id']);
@@ -98,7 +99,7 @@ class NoteTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_note_call_out_create(int $leadId)
+    public function test_note_call_out_create(int $leadId): int|string
     {
         $lead = $this->amoClient->leads->entity($leadId);
         $response = $lead->notes->entity()->callOut('unique_id', 120, $this->marked('http://example.com'), '1234567890');
@@ -112,7 +113,7 @@ class NoteTest extends BaseAmoClient
 
         $created = $response['_embedded']['notes'][0];
 
-        $filtered = $lead->notes->filterCallOut($created['id'])->get();
+        $filtered = $lead->notes->filterCallOut()->get();
         $this->assertIsArray($filtered);
         $this->assertArrayHasKey('id', $filtered[0]);
         $this->assertEquals($created['id'], $filtered[0]['id']);
@@ -121,7 +122,7 @@ class NoteTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_note_service_message_create(int $leadId)
+    public function test_note_service_message_create(int $leadId): int|string
     {
         $lead = $this->amoClient->leads->entity($leadId);
         $response = $lead->notes->entity()->serviceMessage($this->marked('Текст для примечания'), 'Сервис для примера');
@@ -139,7 +140,7 @@ class NoteTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_note_message_cashier_create(int $leadId)
+    public function test_note_message_cashier_create(int $leadId): int|string
     {
         $lead = $this->amoClient->leads->entity($leadId);
         $response = $lead->notes->entity()->messageCashier('created', $this->marked('test text'));
@@ -157,7 +158,7 @@ class NoteTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_note_invoice_paid_create(int $leadId)
+    public function test_note_invoice_paid_create(int $leadId): int|string
     {
         $lead = $this->amoClient->leads->entity($leadId);
         $response = $lead->notes->entity()->invoicePaid($this->marked('test text'), 'test service', 'http://example.com/icon.png');
@@ -175,7 +176,7 @@ class NoteTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_note_geolocation_create(int $leadId)
+    public function test_note_geolocation_create(int $leadId): int|string
     {
         $lead = $this->amoClient->leads->entity($leadId);
         $response = $lead->notes->entity()->geolocation($this->marked('test text'), 'test address', '123.456', '78.910');
@@ -193,7 +194,7 @@ class NoteTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_note_sms_in_create(int $leadId)
+    public function test_note_sms_in_create(int $leadId): int|string
     {
         $lead = $this->amoClient->leads->entity($leadId);
         $response = $lead->notes->entity()->smsIn($this->marked('test text'), '1234567890');
@@ -219,7 +220,7 @@ class NoteTest extends BaseAmoClient
     #[Depends('test_note_invoice_paid_create')]
     #[Depends('test_note_geolocation_create')]
     #[Depends('test_note_sms_in_create')]
-    public function test_note_sms_out_create(int $leadId)
+    public function test_note_sms_out_create(int $leadId): int
     {
         $lead = $this->amoClient->leads->entity($leadId);
         $response = $lead->notes->entity()->smsOut($this->marked('test text'), '1234567890');
@@ -302,7 +303,7 @@ class NoteTest extends BaseAmoClient
     #[Depends('test_note_geolocation_create')]
     #[Depends('test_note_sms_in_create')]
     #[Depends('test_note_sms_out_create')]
-    public function test_lead_delete(int $leadId)
+    public function test_lead_delete(int $leadId): void
     {
         $response = $this->amoClient->ajax->postForm('/ajax/leads/multiple/delete/', ['ID' => [$leadId]]);
         $this->assertIsArray($response);

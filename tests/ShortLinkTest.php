@@ -4,7 +4,7 @@ namespace mttzzz\AmoClient\Tests;
 
 class ShortLinkTest extends BaseAmoClient
 {
-    public function test_short_link()
+    public function test_short_link(): void
     {
 
         $contactId = $this->amoClient->contacts->entityData(['name' => $this->marked('test')])->createGetId();

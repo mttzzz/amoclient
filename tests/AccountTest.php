@@ -12,7 +12,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 
 class AccountTest extends BaseAmoClient
 {
-    public function test_account_get()
+    public function test_account_get(): void
     {
         $account = $this->amoClient->account->get();
 
@@ -21,7 +21,7 @@ class AccountTest extends BaseAmoClient
         $this->assertIsArray($account);
     }
 
-    public function test_account_get_exception()
+    public function test_account_get_exception(): void
     {
         // Создаем мок для PendingRequest
         /** @var PendingRequest|MockObject $httpMock */
@@ -43,7 +43,7 @@ class AccountTest extends BaseAmoClient
         $account->get();
     }
 
-    public function test_account_contains_keys()
+    public function test_account_contains_keys(): void
     {
         $account = $this->amoClient->account->get();
 
@@ -57,13 +57,13 @@ class AccountTest extends BaseAmoClient
         $this->assertArrayHasKey('subdomain', $account);
     }
 
-    public function test_account_with_amojo_id()
+    public function test_account_with_amojo_id(): void
     {
         $account = $this->amoClient->account->withAmojoId()->get();
         $this->assertArrayHasKey('amojo_id', $account);
     }
 
-    public function test_account_with_amojo_rights()
+    public function test_account_with_amojo_rights(): void
     {
         $account = $this->amoClient->account->withAmojoRights()->get();
 
@@ -71,7 +71,7 @@ class AccountTest extends BaseAmoClient
         $this->assertArrayHasKey('amojo_rights', $account['_embedded']);
     }
 
-    public function test_account_with_users_groups()
+    public function test_account_with_users_groups(): void
     {
         $account = $this->amoClient->account->withUsersGroups()->get();
 
@@ -79,33 +79,33 @@ class AccountTest extends BaseAmoClient
         $this->assertArrayHasKey('users_groups', $account['_embedded']);
     }
 
-    public function test_account_with_task_types()
+    public function test_account_with_task_types(): void
     {
         $account = $this->amoClient->account->withTaskTypes()->get();
         $this->assertArrayHasKey('_embedded', $account);
         $this->assertArrayHasKey('task_types', $account['_embedded']);
     }
 
-    public function test_account_with_version()
+    public function test_account_with_version(): void
     {
         $account = $this->amoClient->account->withVersion()->get();
         $this->assertArrayHasKey('version', $account);
     }
 
-    public function test_account_with_entity_names()
+    public function test_account_with_entity_names(): void
     {
         $account = $this->amoClient->account->withEntityNames()->get();
         $this->assertArrayHasKey('entity_names', $account);
     }
 
-    public function test_account_with_datetime_settings()
+    public function test_account_with_datetime_settings(): void
     {
         $account = $this->amoClient->account->withDatetimeSettings()->get();
         $this->assertArrayHasKey('_embedded', $account);
         $this->assertArrayHasKey('datetime_settings', $account['_embedded']);
     }
 
-    public function test_account_request_exception()
+    public function test_account_request_exception(): void
     {
         $this->expectException(RequestException::class);
 

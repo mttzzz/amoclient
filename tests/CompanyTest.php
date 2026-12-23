@@ -2,7 +2,6 @@
 
 namespace mttzzz\AmoClient\Tests;
 
-use Carbon\Carbon;
 use mttzzz\AmoClient\Entities\Company;
 use PHPUnit\Framework\Attributes\Depends;
 
@@ -10,6 +9,7 @@ class CompanyTest extends BaseAmoClient
 {
     protected Company $company;
 
+    /** @var array<string, mixed> */
     protected array $data;
 
     protected function setUp(): void
@@ -26,14 +26,13 @@ class CompanyTest extends BaseAmoClient
         $this->amoClient->companies->entityData($this->data);
     }
 
-    public function test_company_entity()
+    public function test_company_entity(): void
     {
-        $this->assertInstanceOf(Company::class, $this->company);
         $this->assertEquals($this->data['name'], $this->company->name);
     }
 
     #[Depends('test_company_entity')]
-    public function test_company_create()
+    public function test_company_create(): int|string
     {
         $response = $this->company->create();
 
@@ -50,7 +49,7 @@ class CompanyTest extends BaseAmoClient
     }
 
     #[Depends('test_company_create')]
-    public function test_company_update(int $companyId)
+    public function test_company_update(int $companyId): int
     {
         $newName = $this->marked('Test Company 2');
         $this->company->id = $companyId;
@@ -72,7 +71,7 @@ class CompanyTest extends BaseAmoClient
         $this->assertEquals(1, count($response['_embedded']['companies']));
         $company = $this->amoClient->companies->find($response['_embedded']['companies'][0]['id']);
 
-        $this->assertInstanceOf(Carbon::class, $company->getCreatedAt());
+        $this->assertGreaterThan(0, $company->getCreatedAt()->getTimestamp());
 
         $this->assertEquals($companyId, $company->id);
         $this->assertEquals($newName, $company->name);
@@ -120,7 +119,7 @@ class CompanyTest extends BaseAmoClient
     }
 
     #[Depends('test_company_create')]
-    public function test_company_get_lead_ids(int $companyId)
+    public function test_company_get_lead_ids(int $companyId): int
     {
         $this->company->id = $companyId;
         $leadIds = $this->company->getLeadIds();
@@ -130,7 +129,7 @@ class CompanyTest extends BaseAmoClient
     }
 
     #[Depends('test_company_create')]
-    public function test_company_custom_fields(int $companyId)
+    public function test_company_custom_fields(int $companyId): int
     {
         $customFields = $this->amoClient->companies->customFields()->get();
         $this->assertIsArray($customFields);
@@ -140,7 +139,7 @@ class CompanyTest extends BaseAmoClient
     }
 
     #[Depends('test_company_create')]
-    public function test_company_query(int $companyId)
+    public function test_company_query(int $companyId): int
     {
         $query = $this->amoClient->companies->query('Test Company')
             ->withContacts()
@@ -170,7 +169,7 @@ class CompanyTest extends BaseAmoClient
     #[Depends('test_company_update')]
     #[Depends('test_company_query')]
     #[Depends('test_company_custom_fields')]
-    public function test_company_delete(int $companyId)
+    public function test_company_delete(int $companyId): void
     {
         $response = $this->amoClient->ajax->postForm('/ajax/companies/multiple/delete/', ['ID' => [$companyId]]);
         $this->assertIsArray($response);
@@ -178,7 +177,7 @@ class CompanyTest extends BaseAmoClient
         $this->assertEquals('success', $response['status']);
     }
 
-    public function test_company_create_get_id()
+    public function test_company_create_get_id(): void
     {
         $id = $this->track('companies', $this->company->createGetId());
         $this->assertIsInt($id);
@@ -189,21 +188,20 @@ class CompanyTest extends BaseAmoClient
         $this->assertEquals('success', $response['status']);
     }
 
-    public function test_company_not_found()
+    public function test_company_not_found(): void
     {
         $response = $this->amoClient->companies->find(112322222222222222);
-        $this->assertInstanceOf(Company::class, $this->company);
         $this->assertIsArray($response->toArray());
         $this->assertEmpty($response->toArray());
     }
 
-    public function test_company_set_responsible_user()
+    public function test_company_set_responsible_user(): void
     {
         $this->company->setResponsibleUser($this->amoClient->accountId, 1693819);
         $this->assertEquals($this->company->responsible_user_id, 1693819);
     }
 
-    public function test_company_get_responsible_name()
+    public function test_company_get_responsible_name(): void
     {
         $this->company->setResponsibleUser($this->amoClient->accountId, 1693819);
         $this->assertEquals('Кирилл Егоров', $this->company->getResponsibleName());

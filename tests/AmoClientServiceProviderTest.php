@@ -3,7 +3,7 @@
 namespace mttzzz\AmoClient\Tests;
 
 use Illuminate\Config\Repository as ConfigRepository;
-use Illuminate\Container\Container;
+use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Facade;
 use mttzzz\AmoClient\AmoClientServiceProvider;
@@ -13,13 +13,13 @@ class AmoClientServiceProviderTest extends TestCase
 {
     protected AmoClientServiceProvider $serviceProvider;
 
-    protected Container $app;
+    protected Application $app;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->app = new Container;
+        $this->app = new Application;
 
         // Устанавливаем фасадный корень
         Facade::setFacadeApplication($this->app);
@@ -35,7 +35,7 @@ class AmoClientServiceProviderTest extends TestCase
         $this->serviceProvider = new AmoClientServiceProvider($this->app);
     }
 
-    public function test_register()
+    public function test_register(): void
     {
         $this->serviceProvider->register();
 
@@ -43,7 +43,7 @@ class AmoClientServiceProviderTest extends TestCase
         $this->assertNotNull($config); // Проверка, что конфигурация была загружена
     }
 
-    public function test_provides()
+    public function test_provides(): void
     {
         $provides = $this->serviceProvider->provides();
 

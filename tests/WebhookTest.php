@@ -4,7 +4,7 @@ namespace mttzzz\AmoClient\Tests;
 
 class WebhookTest extends BaseAmoClient
 {
-    public function test_webhook()
+    public function test_webhook(): void
     {
         /* webhooks адресуются строкой destination, числового id у сущности нет — контракт
          * track() расширен лидом до int|string специально под этот случай (маркер тоже

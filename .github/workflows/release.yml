@@ -5,40 +5,31 @@ on:
     branches:
       - master
 
-jobs: 
-  lint:
-    if: github.event.head_commit.message !='Automatic fixes coding style by Laravel Pint'
+jobs:
+  # Формат, PHPStan и тесты без сети: красный master версию не выпускает. Раньше здесь стоял pint, который сам правил код и
+  # коммитил, а выпуск шёл, даже если проверки красные.
+  check:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: true
-      matrix:
-        php: [8.3]
- 
+
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
- 
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php }}
-          extensions: json, dom, curl, libxml, mbstring
+          php-version: '8.4'
+          extensions: dom, curl, libxml, mbstring, json, sqlite3, pdo_sqlite
           coverage: none
- 
-      - name: Install Pint
-        run: composer global require laravel/pint
- 
-      - name: Run Pint
-        run: pint
- 
-      - name: Commit linted files
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "Automatic fixes coding style by Laravel Pint"
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Формат, PHPStan, тесты без сети
+        run: composer check
 
   release:
-    needs: lint  # Этот параметр гарантирует, что джоба 'release' выполнится после 'lint'
-    if: github.event.head_commit.message !='Automatic fixes coding style by Laravel Pint'
+    needs: check
     runs-on: ubuntu-latest
     permissions:
       contents: write

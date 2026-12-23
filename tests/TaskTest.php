@@ -14,6 +14,7 @@ class TaskTest extends BaseAmoClient
 
     protected Lead $lead;
 
+    /** @var array<string, mixed> */
     protected array $data;
 
     protected function setUp(): void
@@ -26,7 +27,7 @@ class TaskTest extends BaseAmoClient
         $this->lead->status_id = 142;
     }
 
-    public function test_lead_create()
+    public function test_lead_create(): int|string
     {
         $response = $this->lead->create();
 
@@ -44,17 +45,17 @@ class TaskTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_task_entity(int $leadId)
+    public function test_task_entity(int $leadId): int
     {
 
         $task = $this->amoClient->tasks->entity();
-        $this->assertInstanceOf(Task::class, $task);
+        $this->assertNull($task->id);
 
         return $leadId;
     }
 
     #[Depends('test_lead_create')]
-    public function test_task_add(int $leadId)
+    public function test_task_add(int $leadId): int|string
     {
         $lead = $this->amoClient->leads->entity($leadId);
         $response = $lead->tasks->add($this->marked('Test Task'), null, time() + 3600, 3600, 1);
@@ -72,7 +73,7 @@ class TaskTest extends BaseAmoClient
     }
 
     #[Depends('test_task_add')]
-    public function test_task_find(int $taskId)
+    public function test_task_find(int $taskId): void
     {
         $foundTasks = $this->amoClient->tasks->find($taskId);
         $foundTask = $foundTasks->toArray();
@@ -82,7 +83,7 @@ class TaskTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_task_filter(int $leadId)
+    public function test_task_filter(int $leadId): void
     {
 
         $lead = $this->amoClient->leads->entity($leadId);
@@ -122,15 +123,15 @@ class TaskTest extends BaseAmoClient
         $this->assertEquals($filtered4[0]['task_type_id'], 1);
 
         $this->amoClient = new AmoClientOctane($aId, $clientId);
-        $filtered5 = $this->amoClient->tasks->filterLead(1)->get();
+        $filtered5 = $this->amoClient->tasks->filterLead()->get();
         $this->assertEquals($filtered5[0]['entity_type'], 'leads');
 
         $this->amoClient = new AmoClientOctane($aId, $clientId);
-        $filtered6 = $this->amoClient->tasks->filterContact(1)->get();
+        $filtered6 = $this->amoClient->tasks->filterContact()->get();
         $this->assertEquals($filtered6[0]['entity_type'], 'contacts');
 
         $this->amoClient = new AmoClientOctane($aId, $clientId);
-        $filtered7 = $this->amoClient->tasks->filterCompany(1)->get();
+        $filtered7 = $this->amoClient->tasks->filterCompany()->get();
         $this->assertEquals($filtered7[0]['entity_type'], 'companies');
 
         $this->amoClient = new AmoClientOctane($aId, $clientId);
@@ -195,7 +196,7 @@ class TaskTest extends BaseAmoClient
     }
 
     #[Depends('test_lead_create')]
-    public function test_task_set_result_text(int $leadId)
+    public function test_task_set_result_text(int $leadId): int|string
     {
         $lead = $this->amoClient->leads->entity($leadId);
         $lead->tasks->setResultText('sss');
@@ -215,7 +216,7 @@ class TaskTest extends BaseAmoClient
 
     #[Depends('test_lead_create')]
     #[Depends('test_task_add')]
-    public function test_lead_delete(int $leadId)
+    public function test_lead_delete(int $leadId): void
     {
         $response = $this->amoClient->ajax->postForm('/ajax/leads/multiple/delete/', ['ID' => [$leadId]]);
         $this->assertIsArray($response);

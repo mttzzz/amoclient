@@ -6,14 +6,14 @@ use mttzzz\AmoClient\Exceptions\AmoCustomException;
 
 class EventTest extends BaseAmoClient
 {
-    public function test_get_events()
+    public function test_get_events(): void
     {
         $events = $this->amoClient->events->limit(10)->get();
         $this->assertIsArray($events);
         $this->assertGreaterThanOrEqual(0, count($events));
     }
 
-    public function test_filter_by_id()
+    public function test_filter_by_id(): void
     {
         $events = $this->amoClient->events->limit(1)->get();
         $this->assertIsArray($events);
@@ -21,7 +21,7 @@ class EventTest extends BaseAmoClient
         $this->assertEquals($events[0]['id'], $filtered[0]['id']);
     }
 
-    public function test_filter_by_created_at()
+    public function test_filter_by_created_at(): void
     {
         $createdAt = time() - 3600;
         $events = $this->amoClient->events->createdAt($createdAt, time())->limit(10)->get();
@@ -31,7 +31,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_created_by()
+    public function test_filter_by_created_by(): void
     {
         $createdById = 1693819;
         $events = $this->amoClient->events->createdBy($createdById)->limit(10)->get();
@@ -41,7 +41,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_entity_lead()
+    public function test_filter_by_entity_lead(): void
     {
         $lead = $this->amoClient->leads->limit(1)->get()[0];
         $events = $this->amoClient->events->lead($lead['id'])->limit(10)->get();
@@ -51,7 +51,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_entity_contact()
+    public function test_filter_by_entity_contact(): void
     {
         $contact = $this->amoClient->contacts->limit(1)->get()[0];
         $events = $this->amoClient->events->contact($contact['id'])->limit(10)->get();
@@ -61,7 +61,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_entity_company()
+    public function test_filter_by_entity_company(): void
     {
         $company = $this->amoClient->companies->limit(1)->get()[0];
         $events = $this->amoClient->events->company($company['id'])->limit(10)->get();
@@ -71,7 +71,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_entity_customer()
+    public function test_filter_by_entity_customer(): void
     {
         try {
             $customer = $this->amoClient->customers->limit(1)->get()[0];
@@ -87,7 +87,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_entity_task()
+    public function test_filter_by_entity_task(): void
     {
         $task = $this->amoClient->tasks->limit(1)->get()[0];
         $events = $this->amoClient->events->task($task['id'])->limit(10)->get();
@@ -97,7 +97,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_entity_catalog()
+    public function test_filter_by_entity_catalog(): void
     {
         $catalog = $this->amoClient->catalogs->limit(1)->get()[0];
         $catalogElements = $this->amoClient->catalogs->entity($catalog['id'])->elements->get();
@@ -109,7 +109,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_lead_added()
+    public function test_filter_by_type_lead_added(): void
     {
         $events = $this->amoClient->events->typeLeadAdded()->limit(2)->get();
         $this->assertIsArray($events);
@@ -118,7 +118,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_lead_deleted()
+    public function test_filter_by_type_lead_deleted(): void
     {
         $events = $this->amoClient->events->typeLeadDeleted()->limit(10)->get();
         $this->assertIsArray($events);
@@ -127,7 +127,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_lead_restored()
+    public function test_filter_by_type_lead_restored(): void
     {
         $events = $this->amoClient->events->typeLeadRestored()->limit(10)->get();
         $this->assertIsArray($events);
@@ -136,7 +136,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_lead_status_changed()
+    public function test_filter_by_type_lead_status_changed(): void
     {
         $events = $this->amoClient->events->typeLeadStatusChanged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -145,7 +145,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_lead_linked()
+    public function test_filter_by_type_lead_linked(): void
     {
         $events = $this->amoClient->events->typeLeadLinked()->limit(10)->get();
         $this->assertIsArray($events);
@@ -154,7 +154,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_lead_unlinked()
+    public function test_filter_by_type_lead_unlinked(): void
     {
         $events = $this->amoClient->events->typeLeadUnlinked()->limit(10)->get();
         $this->assertIsArray($events);
@@ -163,7 +163,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_contact_added()
+    public function test_filter_by_type_contact_added(): void
     {
         $events = $this->amoClient->events->typeContactAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -172,7 +172,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_contact_deleted()
+    public function test_filter_by_type_contact_deleted(): void
     {
         $events = $this->amoClient->events->typeContactDeleted()->limit(10)->get();
         $this->assertIsArray($events);
@@ -181,7 +181,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_contact_restored()
+    public function test_filter_by_type_contact_restored(): void
     {
         $events = $this->amoClient->events->typeContactRestored()->limit(10)->get();
         $this->assertIsArray($events);
@@ -190,7 +190,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_contact_linked()
+    public function test_filter_by_type_contact_linked(): void
     {
         $events = $this->amoClient->events->typeContactLinked()->limit(10)->get();
         $this->assertIsArray($events);
@@ -199,7 +199,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_contact_unlinked()
+    public function test_filter_by_type_contact_unlinked(): void
     {
         $events = $this->amoClient->events->typeContactUnlinked()->limit(10)->get();
         $this->assertIsArray($events);
@@ -208,7 +208,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_company_added()
+    public function test_filter_by_type_company_added(): void
     {
         $events = $this->amoClient->events->typeCompanyAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -217,7 +217,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_company_deleted()
+    public function test_filter_by_type_company_deleted(): void
     {
         $events = $this->amoClient->events->typeCompanyDeleted()->limit(10)->get();
         $this->assertIsArray($events);
@@ -226,7 +226,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_company_restored()
+    public function test_filter_by_type_company_restored(): void
     {
         $events = $this->amoClient->events->typeCompanyRestored()->limit(10)->get();
         $this->assertIsArray($events);
@@ -235,7 +235,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_company_linked()
+    public function test_filter_by_type_company_linked(): void
     {
         $events = $this->amoClient->events->typeCompanyLinked()->limit(10)->get();
         $this->assertIsArray($events);
@@ -244,7 +244,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_company_unlinked()
+    public function test_filter_by_type_company_unlinked(): void
     {
         $events = $this->amoClient->events->typeCompanyUnlinked()->limit(10)->get();
         $this->assertIsArray($events);
@@ -253,7 +253,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_customer_added()
+    public function test_filter_by_type_customer_added(): void
     {
         $events = $this->amoClient->events->typeCustomerAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -262,7 +262,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_customer_deleted()
+    public function test_filter_by_type_customer_deleted(): void
     {
         $events = $this->amoClient->events->typeCustomerDeleted()->limit(10)->get();
         $this->assertIsArray($events);
@@ -271,7 +271,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_customer_status_changed()
+    public function test_filter_by_type_customer_status_changed(): void
     {
         $events = $this->amoClient->events->typeCustomerStatusChanged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -280,7 +280,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_customer_linked()
+    public function test_filter_by_type_customer_linked(): void
     {
         $events = $this->amoClient->events->typeCustomerLinked()->limit(10)->get();
         $this->assertIsArray($events);
@@ -290,7 +290,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_customer_unlinked()
+    public function test_filter_by_type_customer_unlinked(): void
     {
         $events = $this->amoClient->events->typeCustomerUnlinked()->limit(10)->get();
         $this->assertIsArray($events);
@@ -300,7 +300,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_task_added()
+    public function test_filter_by_type_task_added(): void
     {
         $events = $this->amoClient->events->typeTaskAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -310,7 +310,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_task_deleted()
+    public function test_filter_by_type_task_deleted(): void
     {
         $events = $this->amoClient->events->typeTaskDeleted()->limit(10)->get();
         $this->assertIsArray($events);
@@ -320,7 +320,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_task_completed()
+    public function test_filter_by_type_task_completed(): void
     {
         $events = $this->amoClient->events->typeTaskCompleted()->limit(10)->get();
         $this->assertIsArray($events);
@@ -331,7 +331,7 @@ class EventTest extends BaseAmoClient
 
     }
 
-    public function test_filter_by_type_task_type_changed()
+    public function test_filter_by_type_task_type_changed(): void
     {
         $events = $this->amoClient->events->typeTaskTypeChanged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -341,7 +341,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_task_text_changed()
+    public function test_filter_by_type_task_text_changed(): void
     {
         $events = $this->amoClient->events->typeTaskTextChanged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -351,7 +351,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_task_deadline_changed()
+    public function test_filter_by_type_task_deadline_changed(): void
     {
         $events = $this->amoClient->events->typeTaskDeadlineChanged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -362,7 +362,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_task_result_added()
+    public function test_filter_by_type_task_result_added(): void
     {
         $events = $this->amoClient->events->typeTaskResultAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -372,7 +372,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_incoming_call()
+    public function test_filter_by_type_incoming_call(): void
     {
         $events = $this->amoClient->events->typeIncomingCall()->limit(10)->get();
         $this->assertIsArray($events);
@@ -381,7 +381,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_outgoing_call()
+    public function test_filter_by_type_outgoing_call(): void
     {
         $events = $this->amoClient->events->typeOutgoingCall()->limit(10)->get();
         $this->assertIsArray($events);
@@ -390,7 +390,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_incoming_chat_message()
+    public function test_filter_by_type_incoming_chat_message(): void
     {
         $events = $this->amoClient->events->typeIncomingChatMessage()->limit(10)->get();
         $this->assertIsArray($events);
@@ -399,7 +399,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_outgoing_chat_message()
+    public function test_filter_by_type_outgoing_chat_message(): void
     {
         $events = $this->amoClient->events->typeOutgoingChatMessage()->limit(10)->get();
         $this->assertIsArray($events);
@@ -408,7 +408,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_incoming_sms()
+    public function test_filter_by_type_incoming_sms(): void
     {
         $events = $this->amoClient->events->typeIncomingSms()->limit(10)->get();
         $this->assertIsArray($events);
@@ -417,7 +417,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_outgoing_sms()
+    public function test_filter_by_type_outgoing_sms(): void
     {
         $events = $this->amoClient->events->typeOutgoingSms()->limit(10)->get();
         $this->assertIsArray($events);
@@ -426,7 +426,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_entity_tag_added()
+    public function test_filter_by_type_entity_tag_added(): void
     {
         $events = $this->amoClient->events->typeEntityTagAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -435,7 +435,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_entity_tag_deleted()
+    public function test_filter_by_type_entity_tag_deleted(): void
     {
         $events = $this->amoClient->events->typeEntityTagDeleted()->limit(10)->get();
         $this->assertIsArray($events);
@@ -445,7 +445,7 @@ class EventTest extends BaseAmoClient
 
     }
 
-    public function test_filter_by_type_entity_linked()
+    public function test_filter_by_type_entity_linked(): void
     {
         $events = $this->amoClient->events->typeEntityLinked()->limit(10)->get();
         $this->assertIsArray($events);
@@ -454,7 +454,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_entity_unlinked()
+    public function test_filter_by_type_entity_unlinked(): void
     {
         $events = $this->amoClient->events->typeEntityUnlinked()->limit(10)->get();
         $this->assertIsArray($events);
@@ -463,7 +463,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_sale_field_changed()
+    public function test_filter_by_type_sale_field_changed(): void
     {
         $events = $this->amoClient->events->typeSaleFieldChanged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -472,7 +472,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_name_field_changed()
+    public function test_filter_by_type_name_field_changed(): void
     {
         $events = $this->amoClient->events->typeNameFieldChanged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -481,7 +481,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_ltv_field_changed()
+    public function test_filter_by_type_ltv_field_changed(): void
     {
         $events = $this->amoClient->events->typeLtvFieldChanged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -490,7 +490,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_custom_field_value_changed()
+    public function test_filter_by_type_custom_field_value_changed(): void
     {
         $events = $this->amoClient->events->typeCustomFieldValueChanged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -502,7 +502,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_entity_responsible_changed()
+    public function test_filter_by_type_entity_responsible_changed(): void
     {
         $events = $this->amoClient->events->typeEntityResponsibleChanged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -511,7 +511,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_robot_replied()
+    public function test_filter_by_type_robot_replied(): void
     {
         $events = $this->amoClient->events->typeRobotReplied()->limit(10)->get();
         $this->assertIsArray($events);
@@ -520,7 +520,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_intent_identified()
+    public function test_filter_by_type_intent_identified(): void
     {
         $events = $this->amoClient->events->typeIntentIdentified()->limit(10)->get();
         $this->assertIsArray($events);
@@ -530,7 +530,7 @@ class EventTest extends BaseAmoClient
 
     }
 
-    public function test_filter_by_type_nps_rate_added()
+    public function test_filter_by_type_nps_rate_added(): void
     {
         $events = $this->amoClient->events->typeNpsRateAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -539,7 +539,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_link_followed()
+    public function test_filter_by_type_link_followed(): void
     {
         $events = $this->amoClient->events->typeLinkFollowed()->limit(10)->get();
         $this->assertIsArray($events);
@@ -548,7 +548,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_transaction_added()
+    public function test_filter_by_type_transaction_added(): void
     {
         $events = $this->amoClient->events->typeTransactionAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -557,7 +557,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_common_note_added()
+    public function test_filter_by_type_common_note_added(): void
     {
         $events = $this->amoClient->events->typeCommonNoteAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -566,7 +566,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_common_note_deleted()
+    public function test_filter_by_type_common_note_deleted(): void
     {
         $events = $this->amoClient->events->typeCommonNoteDeleted()->limit(10)->get();
         $this->assertIsArray($events);
@@ -575,7 +575,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_attachment_note_added()
+    public function test_filter_by_type_attachment_note_added(): void
     {
         $events = $this->amoClient->events->typeAttachmentNoteAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -584,7 +584,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_targeting_in_note_added()
+    public function test_filter_by_type_targeting_in_note_added(): void
     {
         $events = $this->amoClient->events->typeTargetingInNoteAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -593,7 +593,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_targeting_out_note_added()
+    public function test_filter_by_type_targeting_out_note_added(): void
     {
         $events = $this->amoClient->events->typeTargetingOutNoteAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -602,7 +602,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_geo_note_added()
+    public function test_filter_by_type_geo_note_added(): void
     {
         $events = $this->amoClient->events->typeGeoNoteAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -611,7 +611,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_service_note_added()
+    public function test_filter_by_type_service_note_added(): void
     {
         $events = $this->amoClient->events->typeServiceNoteAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -620,7 +620,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_site_visit_note_added()
+    public function test_filter_by_type_site_visit_note_added(): void
     {
         $events = $this->amoClient->events->typeSiteVisitNoteAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -629,7 +629,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_message_to_cashier_note_added()
+    public function test_filter_by_type_message_to_cashier_note_added(): void
     {
         $events = $this->amoClient->events->typeMessageToCashierNoteAdded()->limit(10)->get();
         $this->assertIsArray($events);
@@ -638,7 +638,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_entity_merged()
+    public function test_filter_by_type_entity_merged(): void
     {
         $events = $this->amoClient->events->typeEntityMerged()->limit(10)->get();
         $this->assertIsArray($events);
@@ -647,7 +647,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_filter_by_type_custom_field_by_id_value_changed()
+    public function test_filter_by_type_custom_field_by_id_value_changed(): void
     {
         $customFiled = $this->amoClient->leads->customFields()->get()[0];
         $events = $this->amoClient->events->typeCustomFieldByIdValueChanged($customFiled['id'])->limit(10)->get();
@@ -658,7 +658,7 @@ class EventTest extends BaseAmoClient
 
     }
 
-    public function test_value_after_lead_statuses()
+    public function test_value_after_lead_statuses(): void
     {
 
         $events = $this->amoClient->events->valueAfterLeadStatuses(742990, 142)->limit(10)->get();
@@ -669,7 +669,7 @@ class EventTest extends BaseAmoClient
 
     }
 
-    public function test_value_after_customer_statuses()
+    public function test_value_after_customer_statuses(): void
     {
         try {
             $events = $this->amoClient->events->valueAfterCustomerStatuses(121207)->limit(10)->get();
@@ -685,7 +685,7 @@ class EventTest extends BaseAmoClient
 
     }
 
-    public function test_value_after_responsible_user_id()
+    public function test_value_after_responsible_user_id(): void
     {
         $events = $this->amoClient->events->valueAfterResponsibleUserId(1693819)->limit(10)->get();
         $this->assertIsArray($events);
@@ -694,7 +694,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_value_after_custom_field_values()
+    public function test_value_after_custom_field_values(): void
     {
         $customFiled = $this->amoClient->leads->customFields()->find(449487);
         $enumIds = array_column($customFiled['enums'], 'id');
@@ -706,7 +706,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_value_before_lead_statuses()
+    public function test_value_before_lead_statuses(): void
     {
 
         $events = $this->amoClient->events->valueBeforeLeadStatuses(742990, 142)->limit(10)->get();
@@ -716,7 +716,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_value_before_customer_statuses()
+    public function test_value_before_customer_statuses(): void
     {
         try {
             $events = $this->amoClient->events->valueBeforeCustomerStatuses(121207)->limit(10)->get();
@@ -731,7 +731,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_value_before_responsible_user_id()
+    public function test_value_before_responsible_user_id(): void
     {
         $events = $this->amoClient->events->valueBeforeResponsibleUserId(1693819)->limit(10)->get();
         $this->assertIsArray($events);
@@ -740,7 +740,7 @@ class EventTest extends BaseAmoClient
         }
     }
 
-    public function test_value_before_custom_field_values()
+    public function test_value_before_custom_field_values(): void
     {
         $customFiled = $this->amoClient->leads->customFields()->find(449487);
         $enumIds = array_column($customFiled['enums'], 'id');

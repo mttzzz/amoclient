@@ -19,7 +19,7 @@ class CustomFieldTest extends BaseAmoClient
         parent::setUp();
     }
 
-    public function test_custom_field_create()
+    public function test_custom_field_create(): int
     {
         $customFields = $this->amoClient->leads->customFields()->get();
 
@@ -31,7 +31,7 @@ class CustomFieldTest extends BaseAmoClient
     }
 
     #[Depends('test_custom_field_create')]
-    public function test_custom_field_update(int $customFieldId)
+    public function test_custom_field_update(int $customFieldId): void
     {
         $customField = $this->amoClient->leads->customFields()->entity($customFieldId);
         $customField->name = 'Updated Custom Field';
@@ -55,7 +55,7 @@ class CustomFieldTest extends BaseAmoClient
     }
 
     #[Depends('test_custom_field_create')]
-    public function test_custom_field_find(int $customFieldId)
+    public function test_custom_field_find(int $customFieldId): void
     {
         $customField = $this->amoClient->leads->customFields()->find($customFieldId);
         $this->assertIsArray($customField);
@@ -63,7 +63,7 @@ class CustomFieldTest extends BaseAmoClient
         $this->assertEquals($customFieldId, $customField['id']);
     }
 
-    public function test_custom_field_find_exception()
+    public function test_custom_field_find_exception(): void
     {
         $customFieldId = 123; // Некорректный ID для теста
 

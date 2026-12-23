@@ -2,12 +2,11 @@
 
 namespace mttzzz\AmoClient\Tests;
 
-use mttzzz\AmoClient\Entities\Call;
 use mttzzz\AmoClient\Exceptions\AmoCustomException;
 
 class CallTest extends BaseAmoClient
 {
-    public function test_call_create()
+    public function test_call_create(): void
     {
         $phone = '375296117699';
         $link = 'https://ya.ru';
@@ -16,10 +15,8 @@ class CallTest extends BaseAmoClient
         $uniq = rand();
 
         $call = $this->amoClient->calls->entity();
-        $this->assertNotNull($call);
-        $this->assertInstanceOf(Call::class, $call);
         $createdCalls = $call
-            ->uniq($uniq)
+            ->uniq((string) $uniq)
             ->duration($duration)
             ->result('no answer')
             ->responsibleUserId(1693819)
@@ -47,7 +44,7 @@ class CallTest extends BaseAmoClient
 
     }
 
-    public function test_call_filter_by_result()
+    public function test_call_filter_by_result(): void
     {
         $call = $this->amoClient->calls->entity();
         $this->expectException(AmoCustomException::class);
@@ -55,7 +52,7 @@ class CallTest extends BaseAmoClient
 
     }
 
-    public function test_call_create_exception()
+    public function test_call_create_exception(): void
     {
         $call = $this->amoClient->calls->entity();
         $this->expectException(AmoCustomException::class);

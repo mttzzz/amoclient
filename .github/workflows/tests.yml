@@ -16,9 +16,8 @@ name: tests
 # `tests/Resilience` (Http::fake + sqlite in-memory). Интеграционный сьют
 # гоняется руками, последовательно, командой `composer test`.
 #
-# Стилевого гейта (`composer lint`) здесь тоже нет намеренно: release.yml на
-# master сам прогоняет pint и коммитит правки. Второй, блокирующий, гейт на тот
-# же стиль сделал бы PR красным за то, что мастер чинит автоматически.
+# Формат (`composer pint:check`) — тоже здесь: PR с чужим форматом красный сразу,
+# а не после мержа. release.yml повторяет `composer check` перед выпуском версии.
 
 on:
   push:
@@ -93,8 +92,11 @@ jobs:
             *) echo "::error::ожидали Laravel ${{ matrix.laravel }}.x, встало $installed"; exit 1 ;;
           esac
 
-      - name: phpstan (level max)
-        run: composer stan
+      - name: Формат
+        run: composer pint:check
+
+      - name: phpstan (пакет — level max, тесты — level 8)
+        run: composer phpstan
 
       - name: Тесты без сети и без amo
         run: composer test:offline

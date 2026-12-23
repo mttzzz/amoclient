@@ -1,0 +1,13 @@
+# Все тесты и их помощники. Второй прогон `composer phpstan`: у пакета, сеток безопасности и офлайн-тестов уровень max (phpstan.neon),
+# здесь — 8, то есть всё, кроме уровней 9–10. Те проверяют `mixed`, а здесь это ответы amo: такую проверку в тестах не делает и общий
+# набор линта для TS (`no-unsafe-*`). Опечатка в методе, свойстве, типе аргумента и забытый `null` ловятся.
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+
+parameters:
+  level: 8
+  # Тест проверяет в том числе, что PHPDoc не врёт: утверждение, верное только по PHPDoc, — не лишнее.
+  treatPhpDocTypesAsCertain: false
+  paths:
+      - tests
