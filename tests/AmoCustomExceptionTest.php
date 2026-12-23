@@ -146,8 +146,8 @@ class AmoCustomExceptionTest extends TestCase
         $a->b = $b;
         $b->a = $a;
 
-        // Создаем GuzzleResponse с этим объектом
-        $guzzleResponse = new GuzzleResponse(500, [], json_encode($a, JSON_THROW_ON_ERROR));
+        // Создаем GuzzleResponse с этим объектом: json_encode на рекурсии отдаёт false, тело пустое
+        $guzzleResponse = new GuzzleResponse(500, [], (string) json_encode($a));
 
         // Создаем Response на основе GuzzleResponse
         $response = new Response($guzzleResponse);

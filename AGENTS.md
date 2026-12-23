@@ -11,7 +11,7 @@
 | `composer check` | формат, PHPStan, тесты без сети: без зелёного `check` не пушат |
 | `composer pint`, `composer pint:check` | формат всего кода, вместе с тестами; второй только проверяет |
 | `composer phpstan` | `src`, `bin`, `config` и страховочная сетка тестов — level max (`phpstan.neon`); все тесты — level 8 (`phpstan.tests.neon`) |
-| `composer test:offline` | `tests/Support` и `tests/Resilience`: `Http::fake` и sqlite, без сети |
+| `composer test:offline` | всё, что живёт без сети: `tests/Support`, `tests/Resilience` (`Http::fake` и sqlite), тесты фасада, провайдера и исключения |
 
 ## Чего не делать
 

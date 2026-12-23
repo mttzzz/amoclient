@@ -23,9 +23,8 @@ class AmoCustomException extends Exception
             if (json_last_error() !== JSON_ERROR_NONE) {
                 $message = $e->getMessage();
             } else {
-                $message = json_encode($decodedBody, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+                $message = (string) json_encode($decodedBody, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
             }
-            // @phpstan-ignore argument.type
             parent::__construct($message, $e->getCode(), $e);
         } else {
             parent::__construct('Unknown error (ConnectionException)', $e->getCode(), $e);
