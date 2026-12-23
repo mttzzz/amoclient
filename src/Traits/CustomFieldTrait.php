@@ -6,7 +6,7 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
-use mttzzz\LaravelTelegramLog\Telegram;
+use mttzzz\AmoClient\Exceptions\UnreadableDateException;
 
 trait CustomFieldTrait
 {
@@ -58,7 +58,8 @@ trait CustomFieldTrait
     // TODO: refactor ИЗБАВИТЬСЯ ОТ MIXED
     private function setValue(int $id, mixed $value): mixed
     {
-        if ($type = $this->cf[$id] ?? null) {
+        $type = $this->cf[$id] ?? null;
+        if (is_string($type)) {
             switch ($type) {
                 case 'textarea':
                 case 'multitext':
@@ -77,11 +78,8 @@ trait CustomFieldTrait
                         return is_numeric($value) ?
                             Carbon::createFromTimestamp($value)->timestamp :
                             Carbon::parseFromLocale($value, 'ru')->timestamp;
-                    } catch (Exception $e) {
-                        Telegram::log([
-                            'value' => $value,
-                            'error' => $e->getMessage(),
-                        ]);
+                    } catch (Exception) {
+                        report(new UnreadableDateException($id, $type));
 
                         return null;
                     }
@@ -95,11 +93,8 @@ trait CustomFieldTrait
                             Carbon::createFromTimestamp((int) $value);
 
                         return $parsed->format('Y-m-d\\TH:i:sP');
-                    } catch (Exception $e) {
-                        Telegram::log([
-                            'value' => $value,
-                            'error' => $e->getMessage(),
-                        ]);
+                    } catch (Exception) {
+                        report(new UnreadableDateException($id, $type));
 
                         return '2000-01-01T00:00:00+03:00';
                     }
