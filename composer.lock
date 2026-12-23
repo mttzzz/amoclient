@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4ad29b69b20714e3bb7021d677e11934",
+    "content-hash": "9d2fff4e682bb5b43cd1892e3125b3d2",
     "packages": [
         {
             "name": "brick/math",
@@ -2065,61 +2065,6 @@
                 }
             ],
             "time": "2026-01-02T08:56:05+00:00"
-        },
-        {
-            "name": "mttzzz/laravel-telegram-log",
-            "version": "2.4.8",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/mttzzz/laravel-telegram-log.git",
-                "reference": "a66c0c6bea4f01f0963b6dc620d809b7602fa189"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/mttzzz/laravel-telegram-log/zipball/a66c0c6bea4f01f0963b6dc620d809b7602fa189",
-                "reference": "a66c0c6bea4f01f0963b6dc620d809b7602fa189",
-                "shasum": ""
-            },
-            "require": {
-                "illuminate/support": "*"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "aliases": {
-                        "LaravelTelegramLog": "mttzzz\\LaravelTelegramLog\\Facades\\LaravelTelegramLog"
-                    },
-                    "providers": [
-                        "mttzzz\\LaravelTelegramLog\\LaravelTelegramLogServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "mttzzz\\LaravelTelegramLog\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "mttzzz",
-                    "email": "info@puska.biz",
-                    "homepage": "https://puska.biz"
-                }
-            ],
-            "homepage": "https://github.com/mttzzz/laraveltelegramlog",
-            "keywords": [
-                "LaravelTelegramLog",
-                "laravel"
-            ],
-            "support": {
-                "issues": "https://github.com/mttzzz/laravel-telegram-log/issues",
-                "source": "https://github.com/mttzzz/laravel-telegram-log/tree/2.4.8"
-            },
-            "time": "2026-06-01T12:46:02+00:00"
         },
         {
             "name": "nesbot/carbon",
