@@ -10,7 +10,7 @@ class EventTest extends BaseAmoClient
     {
         $events = $this->amoClient->events->limit(10)->get();
         $this->assertIsArray($events);
-        $this->assertGreaterThanOrEqual(0, count($events));
+        $this->assertLessThanOrEqual(10, count($events));
     }
 
     public function test_filter_by_id(): void
