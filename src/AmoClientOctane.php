@@ -167,7 +167,8 @@ class AmoClientOctane
         $http = Http::withToken($currentToken)
             ->connectTimeout($connectTimeout)
             ->timeout($timeout)
-            ->withOptions(['verify' => $verify])
+            // Без просьбы сжать amo отдаёт JSON как есть, в 7–16 раз больше. Распаковывает тело Guzzle.
+            ->withOptions(['verify' => $verify, 'decode_content' => 'gzip'])
             ->retry($retries * $maxProxyAttempts, $retryDelay, function (Throwable $exception, PendingRequest $request) use (&$proxyIndex, $proxies, $maxProxyAttempts, $aId, &$currentToken) {
                 if ($exception instanceof RequestException) {
                     $status = $exception->response->status();

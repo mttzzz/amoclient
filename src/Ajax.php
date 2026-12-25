@@ -19,6 +19,15 @@ class Ajax
             ->baseUrl($baseUrl);
     }
 
+    /** Копия со своим пределом ожидания ответа, секунды: долгий и короткий запрос живут в одном процессе. */
+    public function timeout(int $seconds): self
+    {
+        $copy = clone $this;
+        $copy->http = (clone $this->http)->timeout($seconds);
+
+        return $copy;
+    }
+
     /**
      * @param  array<string, mixed>  $query
      * @return array<mixed>
